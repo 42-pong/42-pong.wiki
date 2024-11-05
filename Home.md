@@ -2,6 +2,8 @@
 
 ## 開発者ガイド
 - [開発ルール](https://github.com/penguin2/42-transcendence/wiki/開発ルール)
+- [Branchルール](https://github.com/penguin2/42-transcendence/wiki/Branchルール)
+- [PRルール](https://github.com/penguin2/42-transcendence/wiki/PRルール)
 
 
 ## 要件等
