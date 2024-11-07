@@ -1,3 +1,5 @@
+[#11 Branchルールについて](https://github.com/orgs/42-pong/discussions/11)
+
 - feature -> dev, workflow -> main
   - 役割：CIを走らせること、短いPRをたくさん行うことでteam間の連携が損なわれないようにする。
   - PRコメント：code-rabbitの要約に加えて、templateを用いるなどしてやってないことや特にみてほしい部分や参考にしたlinkを書く。
