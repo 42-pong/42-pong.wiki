@@ -1,3 +1,5 @@
+[#11 Branchルールについて](https://github.com/orgs/42-pong/discussions/11)
+
 ## 各ブランチのルール
 - main
   - 役割: デフォルトブランチ。ここで直接作業しない。
