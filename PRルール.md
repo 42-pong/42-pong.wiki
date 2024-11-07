@@ -1,4 +1,3 @@
-## 各PRのルール
 - feature -> dev, workflow -> main
   - 役割：CIを走らせること、短いPRをたくさん行うことでteam間の連携が損なわれないようにする。
   - PRコメント：code-rabbitの要約に加えて、templateを用いるなどしてやってないことや特にみてほしい部分や参考にしたlinkを書く。
