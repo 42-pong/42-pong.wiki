@@ -22,7 +22,7 @@
   - 派生元/マージ先: main
   - マージ方法: commit merge のみ
   - 命名規則: workflow/`作業名`（例: workflow/discussion-notification）
-  - レビュー担当: ランダムに2人
+  - レビュー担当: ランダムに2人（全員をレビュワーに登録して、早くレビューした2人）
 
 ## 図 ver.
 ```mermaid
