@@ -12,4 +12,4 @@
   - 範囲：phaseが大きすぎないよう心がける。
 
 ### 補足
-PRのテンプレートを使うには、クエリパラメータ＝`template=PULL_REQUEST_TEMPLATE.md`をURLの末尾に加える。
+PRのテンプレートを使うには、クエリパラメータ（`template=PULL_REQUEST_TEMPLATE.md`）をURLの末尾に加える。
