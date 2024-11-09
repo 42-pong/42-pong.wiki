@@ -54,5 +54,6 @@ flowchart LR
 |branch名 | 役割| 派生元/マージ先| マージ方法| 命名規則| reviewする人
 |-- | --| --| --| --| --
 | main| デフォルトブランチ。<br>ここで直接作業しない。| なし| なし| なし| なし
-| dev| 統合ブランチ。<br>統合テストが走るブランチ<br>phaseごとに作成する| main| commit mergeのみ| "dev/`phase番号`/`phase名`"<br>ex) dev/0/startup, dev/1/authentication| PRにフェーズ内容まとめる。<br>実質的なレビューは発生しない。
-| feature| 作業ブランチ。<br>team名に従って単体テストが走る| dev| rebase/squash/commit mergeを使い分ける| "feature/`team名`/`作業名`"<br>ex) feature/backend/dockerfile,<br> feature/frontend/login-page| teamメンバー全員と別メンバーをランダムに1人選ぶ
+| dev| 統合ブランチ。<br>統合テストが走るブランチ<br>phaseごとに作成する| main/なし| なし| なし| なし
+| feature| 作業ブランチ。<br>team名に従って単体テストが走る| dev/dev| rebase/squash/commit mergeを使い分ける| "feature/`team名`/`作業名`"<br>ex) feature/backend/dockerfile,<br> feature/frontend/login-page| teamメンバー全員と別メンバーをランダムに1人選ぶ
+| phase| mainへのマージ用ブランチ| dev/main| commit mergeのみ| phase/`phase名`<br>ex) phase/startup, phase/authentication|全員が確認する。<br>PRにフェーズ内容まとめる。<br>実質的なレビューは発生しない。
