@@ -17,13 +17,13 @@
   - 役割: 作業ブランチ。team名に従って単体テストが走る。
   - 派生元/マージ先: dev/dev
   - マージ方法: rebase / squash / commit merge を使い分ける
-  - 命名規則: feature/`team名`/`作業名`（例: feature/backend/dockerfile, feature/frontend/login-page）
+  - 命名規則: feature-`team名`-`作業名`（例: feature-backend-dockerfile, feature-frontend-login_page）
   - レビュー担当: teamメンバー全員と別メンバーをランダムに1人選ぶ
 - phase
   - 役割: mainへのマージ用ブランチ。PRでフェーズのまとめをする。
   - 派生元/マージ先: dev/main
   - マージ方法: commit mergeのみ
-  - 命名規則: phase/`phase名`（例: phase/startup, phase/authentication）
+  - 命名規則: phase-`phase名`（例: phase-startup, phase-authentication）
   - レビュー担当: メンバー全員。PRにフェーズ内容をまとめる。実質的なレビューは発生しない。
 
 
@@ -31,11 +31,11 @@
 ```mermaid
 flowchart LR
   A[main]
-  B[dev/'phase番号'/'phase名']
-  C[feature/'team名'/'作業名']
-  D[feature/'team名'/'作業名']
+  B[dev]
+  C[feature-'team名'-'作業名']
+  D[feature-'team名'-'作業名']
   E[etc ...]
-  F[phase/'phase名']
+  F[phase-'phase名']
 
   A -->|派生| B
   F -->|マージ|A
@@ -55,5 +55,5 @@ flowchart LR
 |-- | --| --| --| --| --
 | main| デフォルトブランチ。<br>ここで直接作業しない。| なし| なし| なし| なし
 | dev| 統合ブランチ。<br>統合テストが走るブランチ<br>phaseごとに作成する| main/なし| なし| なし| なし
-| feature| 作業ブランチ。<br>team名に従って単体テストが走る| dev/dev| rebase/squash/commit mergeを使い分ける| "feature/`team名`/`作業名`"<br>ex) feature/backend/dockerfile,<br> feature/frontend/login-page| teamメンバー全員と別メンバーをランダムに1人選ぶ
-| phase| mainへのマージ用ブランチ| dev/main| commit mergeのみ| phase/`phase名`<br>ex) phase/startup, phase/authentication|全員が確認する。<br>PRにフェーズ内容まとめる。<br>実質的なレビューは発生しない。
+| feature| 作業ブランチ。<br>team名に従って単体テストが走る| dev/dev| rebase/squash/commit mergeを使い分ける| "feature-`team名`-`作業名`"<br>ex) feature-backend-dockerfile,<br> feature-frontend-login_page| teamメンバー全員と別メンバーをランダムに1人選ぶ
+| phase| mainへのマージ用ブランチ| dev/main| commit mergeのみ| phase-`phase名`<br>ex) phase-startup, phase-authentication|全員が確認する。<br>PRにフェーズ内容まとめる。<br>実質的なレビューは発生しない。
