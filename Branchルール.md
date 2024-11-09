@@ -56,4 +56,4 @@ flowchart LR
 | main| デフォルトブランチ。<br>ここで直接作業しない。| なし| なし| なし| なし
 | dev| 統合ブランチ。<br>統合テストが走るブランチ<br>phaseごとに作成する| main/なし| なし| なし| なし
 | feature| 作業ブランチ。<br>team名に従って単体テストが走る| dev/dev| rebase/squash/commit mergeを使い分ける| "feature-`team名`-`作業名`"<br>ex) feature-backend-dockerfile,<br> feature-frontend-login_page| teamメンバー全員と別メンバーをランダムに1人選ぶ
-| phase| mainへのマージ用ブランチ| dev/main| commit mergeのみ| phase-`phase名`<br>ex) phase-startup, phase-authentication|全員が確認する。<br>PRにフェーズ内容まとめる。<br>実質的なレビューは発生しない。
+| phase| mainへのマージ用ブランチ| dev/main| commit mergeのみ| "phase-`phase名`"<br>ex) phase-startup, phase-authentication|全員が確認する。<br>PRにフェーズ内容まとめる。<br>実質的なレビューは発生しない。
