@@ -8,14 +8,14 @@
   - 命名規則: なし
   - レビュー担当: なし
 - dev
-  - 役割: 統合ブランチ。統合テストが走るブランチ。これは削除せず、ずっと使う。phaseや機能ごとにmainにマージするが、ここからはmainに直接マージしない。
-  - 派生元/マージ先: main, 
+  - 役割: 開発の中心となるブランチ。統合テストもここで走る。これは削除せずにずっと使う。phaseや機能ごとにmainにマージするが、ここからはmainに直接マージしない。
+  - 派生元/マージ先: main/なし 
   - マージ方法: commit merge のみ。
   - 命名規則: なし
-  - レビュー担当: PRにフェーズ内容をまとめる。実質的なレビューは発生しない。
+  - レビュー担当: なし
 - feature
   - 役割: 作業ブランチ。team名に従って単体テストが走る。
-  - 派生元/マージ先: dev
+  - 派生元/マージ先: dev/dev
   - マージ方法: rebase / squash / commit merge を使い分ける
   - 命名規則: feature/`team名`/`作業名`（例: feature/backend/dockerfile, feature/frontend/login-page）
   - レビュー担当: teamメンバー全員と別メンバーをランダムに1人選ぶ
@@ -24,7 +24,7 @@
   - 派生元/マージ先: dev/main
   - マージ方法: commit mergeのみ
   - 命名規則: phase/`phase名`（例: phase/startup, phase/authentication）
-  - レビュー担当: メンバー全員
+  - レビュー担当: メンバー全員。PRにフェーズ内容をまとめる。実質的なレビューは発生しない。
 
 
 ## 図 ver.
