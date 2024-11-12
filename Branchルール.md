@@ -15,7 +15,7 @@
   - レビュー担当: なし
 - feature
   - 役割: 作業ブランチ。team名に従って単体テストが走る。
-  - 派生元/マージ先: dev/dev
+  - 派生元/マージ先: dev or feature(depth 2まで)/dev
   - マージ方法: rebase / squash / commit merge を使い分ける。レビュー作成者がマージする。
   - 命名規則: feature-`team名`-`作業名`（例: feature-backend-dockerfile, feature-frontend-login_page）
   - レビュー担当: teamメンバー全員と別メンバーをランダムに1人選ぶ
