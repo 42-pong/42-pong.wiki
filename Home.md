@@ -13,3 +13,5 @@
 ## 設計関連
 - DB
   - [DB論理設計ルール](https://github.com/42-pong/42-pong/wiki/DB論理設計ルール)
+- API
+  - [URIの命名規則]()
