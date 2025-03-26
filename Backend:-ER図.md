@@ -32,15 +32,6 @@ forty-two_tokens {
 　　datetime updated_at "トークン更新日時"
 }
 
-players {
-    int id PK "プレイヤーID"
-    int user_id FK "ユーザーID"
-    string display_name "表示名"
-    string avator_path "アバター画像PATH"
-    datetime created_at "アカウント作成日時"
-    datetime updated_at "アカウント更新日時"
-}
-
 friendships {
     int id PK "フレンド関係ID"
     int user_id FK "フレンド追加をしたユーザーID"
@@ -57,13 +48,6 @@ block_relationships {
     datetime updated_at "ブロック関係更新日時"
 }
 
-matches-tmp {
-    int id PK "マッチID"
-    int player_id "プレイヤーのID"
-}
-
-users ||--|| players: "1対1"
-players ||--o{ matches-tmp: "1対多"
 users ||--|| oauth2: "1対1"
 oauth2 ||--|| forty-two_tokens: "1対1"
 users ||--o{ friendships: "1対多"
