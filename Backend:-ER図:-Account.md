@@ -61,24 +61,10 @@ matches-tmp {
     int player_id "プレイヤーのID"
 }
 
-temporary_users {
-    int id PK "一時ユーザーID"
-    string email "メールアドレス"
-    string password "パスワード"
-}
-
-otps {
-    int id PK "OTP ID"
-    string otp_code "ワンタイムパスワード"
-    datetime created_at "作成日時"
-    int temp_user_id FK "一時ユーザーのID"
-}
-
 users ||--|| players: "1対1"
 players ||--o{ matches-tmp: "1対多"
 users ||--|| oauth2: "1対1"
 oauth2 ||--|| forty-two_tokens: "1対1"
 users ||--o{ friendships: "1対多"
 users ||--o{ block_relationships: "1対多"
-temporary_users ||--|| otps: "1対1"
 ```
