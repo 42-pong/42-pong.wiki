@@ -57,13 +57,10 @@ users ||--o{ block_relationships: "1対多"
 ## Game
 ```mermaid
 erDiagram
-		%% R = リソースエンティティ
-		%% E = イベントエンティティ
-		"R: users" {
-        int id PK "ユーザーID"
-    }
+    %% R = リソースエンティティ
+    %% E = イベントエンティティ
 
-		"R: players" {
+    "R: players" {
 	    int id PK "プレイヤーID"
 	    int user_id FK "ユーザーID"
 	    string display_name "表示名"
@@ -72,8 +69,8 @@ erDiagram
 	    datetime updated_at "プレイヤー更新日時"
 		}
 
-		%% rankingはround1で負けたら同率4位（ラウンドが増えたときは2^nの値になる想定です。）
-		%% トーナメント優勝回数を取得する場合は、ranking=1のレコードの数を取得してください。
+    %% rankingはround1で負けたら同率4位（ラウンドが増えたときは2^nの値になる想定です。）
+    %% トーナメント優勝回数を取得する場合は、ranking=1のレコードの数を取得してください。
     "E: tournament_participations" {
 		    int id PK "識別子"
 		    int player_id FK "プレーヤーID"
@@ -84,8 +81,9 @@ erDiagram
 		    datetime updated_at "更新日時"
     }
 
-		 %% status: cannceledはin_progressに行く前に終了した場合
-		 %% tournamentに優勝者を持たせると拡張性があまりないと思ったので、tournaent_participationsからrankingが1のものを取り出すようにします。
+
+    %% status: cannceledはin_progressに行く前に終了した場合
+    %% tournamentに優勝者を持たせると拡張性があまりないと思ったので、tournaent_participationsからrankingが1のものを取り出すようにします。
     "E: tournaments" {
         int id PK "識別子"
         enum status "トーナメントの状態　not_stated | on_going | completed | canceled"
@@ -110,13 +108,13 @@ erDiagram
         date updated_at "マッチ更新日時"
     }
 
-　　%% 勝ち負けの数をとる場合は、紐づくmatchのstatusがcompletedの時だけを計算に入れてください。
+    %% 勝ち負けの数をとる場合は、紐づくmatchのstatusがcompletedの時だけを計算に入れてください。
     "E: player_match_participations" {
         int id PK "識別子"
         int match_id FK "試合のID"
         int player_id FK "プレーヤーのID"
         string team "チームの番号 1 | 2"
-        bool is_win "勝利したかどうか"
+        bool is_win "勝利フラッグ"
         date created_at "マッチ参加作成日時"
     }
     
@@ -127,9 +125,8 @@ erDiagram
 		    int pos_x "ゴール時のボールのx座標"
 		    int pos_y "ゴール時のボールのy座標"
     }
-    
 
-		"R: users" ||--|| "R: players" : "1対1"
+    "R: users" ||--|| "R: players" : "1対1"
     "R: players" ||--o{ "E: tournament_participations" : "1対多"
     "E: tournament_participations" }|--|| "E: tournaments" : "多対1"
     "E: tournaments"  ||--o{ "E: rounds": "1対多"
