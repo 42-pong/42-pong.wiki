@@ -13,7 +13,7 @@ erDiagram
     datetime updated_at "ユーザー更新日時"
 }
 
-two-factor-auth {
+"E: two-factor-auth" {
    int id PK "2要素認証ID"
 　　int user_id FK "ユーザーID"
    boolean is_done_2fa "2要素認証したかどうか"
@@ -59,7 +59,7 @@ two-factor-auth {
 }
 
 "R: users" ||--|| "R: oauth2": "1対1"
-"R: users" ||--|| two-factor-auth: "1対1"
+"R: users" ||--|| "E: two-factor-auth": "1対1"
 "R: oauth2" ||--|| "R: forty-two_tokens": "1対1"
 "R: users" ||--o{ "E: friendships": "1対多"
 "R: users" ||--o{ "E: block_relationships": "1対多"
