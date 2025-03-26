@@ -1,7 +1,10 @@
 ## Account
 ```mermaid
 erDiagram
-users {
+%% R = リソースエンティティ
+%% E = イベントエンティティ
+
+"R: users" {
     int id PK "ユーザーID"
     string username "ユーザー名"
     string email "メールアドレス"
@@ -17,7 +20,7 @@ two-factor-auth {
    string secret "秘密鍵"
 }
 
-oauth2 {
+"R: oauth2" {
     int id PK "認証ID"
     int user_id FK "ユーザーID"
     string provider "プロバイダ名（例: 42, Goole）"
@@ -26,7 +29,7 @@ oauth2 {
     datetime updated_at "アカウント更新日時"
 }
 
-forty-two_tokens {
+"R: forty-two_tokens" {
     int id PK "アクセストークンID"
     int oauth2_user_id FK "認証ユーザーID"
 　　string access_token "アクセストークン" 
@@ -39,7 +42,7 @@ forty-two_tokens {
 　　datetime updated_at "トークン更新日時"
 }
 
-friendships {
+"E: friendships" {
     int id PK "フレンド関係ID"
     int user_id FK "フレンド追加をしたユーザーID"
     int friend_user_id FK "フレンド追加をされた他ユーザーID"
@@ -47,7 +50,7 @@ friendships {
     datetime updated_at "フレンド関係更新日時"
 }
 
-block_relationships {
+"E: block_relationships" {
     int id PK "ブロック関係ID"
     int user_id FK "ブロックしたユーザーID"
     int blocked_user_id FK "ブロックされた他ユーザーID"
@@ -55,11 +58,11 @@ block_relationships {
     datetime updated_at "ブロック関係更新日時"
 }
 
-users ||--|| oauth2: "1対1"
-users ||--|| two-factor-auth: "1対1"
-oauth2 ||--|| forty-two_tokens: "1対1"
-users ||--o{ friendships: "1対多"
-users ||--o{ block_relationships: "1対多"
+"R: users" ||--|| "R: oauth2": "1対1"
+"R: users" ||--|| two-factor-auth: "1対1"
+"R: oauth2" ||--|| "R: forty-two_tokens": "1対1"
+"R: users" ||--o{ "E: friendships": "1対多"
+"R: users" ||--o{ "E: block_relationships": "1対多"
 ```
 
 ## Game
