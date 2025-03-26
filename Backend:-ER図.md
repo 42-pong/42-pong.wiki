@@ -10,6 +10,13 @@ users {
     datetime updated_at "ユーザー更新日時"
 }
 
+two-factor-auth {
+   int id PK "2要素認証ID"
+　　int user_id FK "ユーザーID"
+   boolean is_done_2fa "2要素認証したかどうか"
+   string secret "秘密鍵"
+}
+
 oauth2 {
     int id PK "認証ID"
     int user_id FK "ユーザーID"
