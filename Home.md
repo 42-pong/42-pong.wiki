@@ -7,8 +7,6 @@
 - [Commitルール](https://github.com/42-pong/42-pong/wiki/Commitルール)
 
 ## 設計関連
-- Frontend
-  - [Class設計](https://github.com/42-pong/42-pong/wiki/Frontend:-Class%E8%A8%AD%E8%A8%88)
 - DB
   - [DB論理設計ルール](https://github.com/42-pong/42-pong/wiki/DB論理設計ルール)
   - [ER図](https://github.com/42-pong/42-pong/wiki/Backend:-ER%E5%9B%B3)
