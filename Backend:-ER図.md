@@ -1,2 +1,2 @@
-- [Game]()
-- [Account]()
+- [Game](https://github.com/42-pong/42-pong/wiki/Backend:-ER%E5%9B%B3:-Game)
+- [Account](https://github.com/42-pong/42-pong/wiki/Backend:-ER%E5%9B%B3:-Account)
