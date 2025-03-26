@@ -56,6 +56,7 @@ block_relationships {
 }
 
 users ||--|| oauth2: "1対1"
+users ||--|| two-factor-auth: "1対1"
 oauth2 ||--|| forty-two_tokens: "1対1"
 users ||--o{ friendships: "1対多"
 users ||--o{ block_relationships: "1対多"
